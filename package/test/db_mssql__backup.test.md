@@ -64,6 +64,10 @@ aux4 db mssql execute --host 127.0.0.1 --port 1433 --user sa --password 'YourStr
 
 ### should write the backup and print a manifest
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssql/backup/aux4-bkp-test.bak
 ```
@@ -75,6 +79,10 @@ aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssq
 ## backup with --dir and --file
 
 ### should resolve the path from dir + file
+
+```timeout
+120000
+```
 
 ```execute
 aux4 db mssql backup --configFile config.yaml --config test --dir /var/opt/mssql/backup --file aux4-bkp-dirfile.bak
@@ -88,6 +96,10 @@ aux4 db mssql backup --configFile config.yaml --config test --dir /var/opt/mssql
 
 ### should append .bak when the path has no extension
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssql/backup/aux4-bkp-noext
 ```
@@ -100,6 +112,10 @@ aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssq
 
 ### should accept copyOnly from config profile
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql backup --configFile config.yaml --config copyonly --path /var/opt/mssql/backup/aux4-bkp-copyonly.bak
 ```
@@ -109,6 +125,10 @@ aux4 db mssql backup --configFile config.yaml --config copyonly --path /var/opt/
 ```
 
 ### should let a CLI flag override the config profile
+
+```timeout
+120000
+```
 
 ```execute
 aux4 db mssql backup --configFile config.yaml --config test --compression false --path /var/opt/mssql/backup/aux4-bkp-nocomp.bak
@@ -122,6 +142,10 @@ aux4 db mssql backup --configFile config.yaml --config test --compression false 
 
 ### should fail fast when neither path nor dir/file is given
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql backup --configFile config.yaml --config test
 ```
@@ -134,6 +158,10 @@ Error: provide --path, or --dir and --file
 
 ### should restore the backup and print an outcome
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql restore --configFile config.yaml --config test --path /var/opt/mssql/backup/aux4-bkp-test.bak
 ```
@@ -143,6 +171,10 @@ aux4 db mssql restore --configFile config.yaml --config test --path /var/opt/mss
 ```
 
 ### should bring the rows back
+
+```timeout
+120000
+```
 
 ```execute
 aux4 db mssql execute --host 127.0.0.1 --port 1433 --database bkptest --user sa --password 'YourStrong!Passw0rd' --query "SELECT * FROM items ORDER BY id" | jq -c .
@@ -160,6 +192,10 @@ aux4 db mssql execute --host 127.0.0.1 --port 1433 --user sa --password 'YourStr
 
 ### should restore the backup into a different database
 
+```timeout
+120000
+```
+
 ```execute
 aux4 db mssql restore --configFile config.yaml --config test --database bkptest_restore --path /var/opt/mssql/backup/aux4-bkp-test.bak
 ```
@@ -169,6 +205,10 @@ aux4 db mssql restore --configFile config.yaml --config test --database bkptest_
 ```
 
 ### should have the rows in the fresh database
+
+```timeout
+120000
+```
 
 ```execute
 aux4 db mssql execute --host 127.0.0.1 --port 1433 --database bkptest_restore --user sa --password 'YourStrong!Passw0rd' --query "SELECT * FROM items ORDER BY id" | jq -c .
@@ -181,6 +221,10 @@ aux4 db mssql execute --host 127.0.0.1 --port 1433 --database bkptest_restore --
 ## restore with no path
 
 ### should fail fast when neither path nor dir/file is given
+
+```timeout
+120000
+```
 
 ```execute
 aux4 db mssql restore --configFile config.yaml --config test

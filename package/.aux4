@@ -1,7 +1,7 @@
 {
   "scope": "aux4",
   "name": "db-mssql-backup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "backup and restore provider commands for the db:mssql profile (server-side BACKUP/RESTORE DATABASE via sqlcmd)",
   "license": "Apache-2.0",
   "tags": [

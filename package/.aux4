@@ -42,8 +42,10 @@
             "when:${differential}==true:set:withOpts=${withOpts}, DIFFERENTIAL",
             "when:${options}:set:withOpts=${withOpts}, ${options}",
             "nout:SQLCMD=$(command -v sqlcmd 2>/dev/null); if [ -z \"$SQLCMD\" ]; then BP=$(brew --prefix mssql-tools 2>/dev/null); [ -n \"$BP\" ] && [ -x \"$BP/bin/sqlcmd\" ] && SQLCMD=\"$BP/bin/sqlcmd\"; fi; if [ -z \"$SQLCMD\" ]; then echo 'Error: sqlcmd not found. Install mssql-tools (brew install mssql-tools / apt-get install mssql-tools).' >&2; exit 1; fi; \"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d value(database) -Q \"BACKUP DATABASE [${database}] TO DISK = N'${backuppath}' WITH FORMAT, INIT${withOpts}\" -b",
-            "set:bytes=!sqlcmd -S '${server}' -U '${user}' -P '${password}' -d master -Q \"SET NOCOUNT ON SELECT compressed_backup_size FROM msdb.dbo.backupset WHERE database_name = '${database}' ORDER BY backup_finish_date DESC OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY\" -h -1 -W -b 2>/dev/null | head -1 | tr -d ' ' || echo 0",
-            "echo '{\"path\":\"${backuppath}\",\"bytes\":${bytes},\"checksum\":null,\"status\":\"success\",\"format\":\"mssql-native\"}'"
+            "set:bytes=!sqlcmd -S '${server}' -U '${user}' -P '${password}' -d master -Q \"SET NOCOUNT ON SELECT compressed_backup_size FROM msdb.dbo.backupset WHERE database_name='${database}' ORDER BY backup_finish_date DESC OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY\" -h -1 -W -b 2>/dev/null | head -1 | tr -d ' ' || echo 0",
+            "set:status=success",
+            "set:format=mssql-native",
+            "echo 'object(backuppath:path, bytes, status, format)'"
           ],
           "help": {
             "text": "Backup the database using BACKUP DATABASE via sqlcmd (server-side operation — the backup file is written on the SQL Server host, not locally)",
@@ -122,7 +124,9 @@
             "when:${noRecovery}==true:set:withOpts=${withOpts}, NORECOVERY",
             "when:${options}:set:withOpts=${withOpts}, ${options}",
             "nout:SQLCMD=$(command -v sqlcmd 2>/dev/null); if [ -z \"$SQLCMD\" ]; then BP=$(brew --prefix mssql-tools 2>/dev/null); [ -n \"$BP\" ] && [ -x \"$BP/bin/sqlcmd\" ] && SQLCMD=\"$BP/bin/sqlcmd\"; fi; if [ -z \"$SQLCMD\" ]; then echo 'Error: sqlcmd not found.' >&2; exit 1; fi; DDIR=$(\"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d master -Q \"SET NOCOUNT ON SELECT CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS NVARCHAR(260))\" -h -1 -W -b 2>/dev/null | head -1 | tr -d '\\r '); LDIR=$(\"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d master -Q \"SET NOCOUNT ON SELECT CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS NVARCHAR(260))\" -h -1 -W -b 2>/dev/null | head -1 | tr -d '\\r '); DNAME=$(\"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d master -Q \"SET NOCOUNT ON RESTORE FILELISTONLY FROM DISK = N'${backuppath}'\" -s '|' -W -b 2>/dev/null | grep '|D|' | head -1 | cut -d'|' -f1 | tr -d ' '); LNAME=$(\"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d master -Q \"SET NOCOUNT ON RESTORE FILELISTONLY FROM DISK = N'${backuppath}'\" -s '|' -W -b 2>/dev/null | grep '|L|' | head -1 | cut -d'|' -f1 | tr -d ' '); \"$SQLCMD\" -S value(server) -U value(user) -P value(password) -d master -Q \"RESTORE DATABASE [${database}] FROM DISK = N'${backuppath}' WITH REPLACE, MOVE '$DNAME' TO '${DDIR}${database}.mdf', MOVE '$LNAME' TO '${LDIR}${database}_log.ldf'${withOpts}\" -b",
-            "echo '{\"path\":\"${backuppath}\",\"database\":\"${database}\",\"status\":\"success\",\"action\":\"restore\"}'"
+            "set:status=success",
+            "set:action=restore",
+            "echo 'object(backuppath:path, database, status, action)'"
           ],
           "help": {
             "text": "Restore the database using RESTORE DATABASE via sqlcmd (server-side operation — the backup file must exist on the SQL Server host)",

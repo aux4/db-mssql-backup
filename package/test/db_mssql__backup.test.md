@@ -69,7 +69,7 @@ aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssq
 ```
 
 ```expect:regex
-\{"path":"/var/opt/mssql/backup/aux4-bkp-test\.bak","bytes":\d+,"checksum":null,"status":"success","format":"mssql-native"\}
+\{"bytes":"\d+","format":"mssql-native","path":"/var/opt/mssql/backup/aux4-bkp-test\.bak","status":"success"\}
 ```
 
 ## backup with --dir and --file
@@ -81,7 +81,7 @@ aux4 db mssql backup --configFile config.yaml --config test --dir /var/opt/mssql
 ```
 
 ```expect:regex
-\{"path":"/var/opt/mssql/backup/aux4-bkp-dirfile\.bak","bytes":\d+,"checksum":null,"status":"success","format":"mssql-native"\}
+\{"bytes":"\d+","format":"mssql-native","path":"/var/opt/mssql/backup/aux4-bkp-dirfile\.bak","status":"success"\}
 ```
 
 ## backup with auto extension
@@ -93,7 +93,7 @@ aux4 db mssql backup --configFile config.yaml --config test --path /var/opt/mssq
 ```
 
 ```expect:regex
-\{"path":"/var/opt/mssql/backup/aux4-bkp-noext\.bak","bytes":\d+,"checksum":null,"status":"success","format":"mssql-native"\}
+\{"bytes":"\d+","format":"mssql-native","path":"/var/opt/mssql/backup/aux4-bkp-noext\.bak","status":"success"\}
 ```
 
 ## backup options
@@ -105,7 +105,7 @@ aux4 db mssql backup --configFile config.yaml --config copyonly --path /var/opt/
 ```
 
 ```expect:regex
-\{"path":"/var/opt/mssql/backup/aux4-bkp-copyonly\.bak","bytes":\d+,"checksum":null,"status":"success","format":"mssql-native"\}
+\{"bytes":"\d+","format":"mssql-native","path":"/var/opt/mssql/backup/aux4-bkp-copyonly\.bak","status":"success"\}
 ```
 
 ### should let a CLI flag override the config profile
@@ -115,7 +115,7 @@ aux4 db mssql backup --configFile config.yaml --config test --compression false 
 ```
 
 ```expect:regex
-\{"path":"/var/opt/mssql/backup/aux4-bkp-nocomp\.bak","bytes":\d+,"checksum":null,"status":"success","format":"mssql-native"\}
+\{"bytes":"\d+","format":"mssql-native","path":"/var/opt/mssql/backup/aux4-bkp-nocomp\.bak","status":"success"\}
 ```
 
 ## backup with no path
@@ -139,7 +139,7 @@ aux4 db mssql restore --configFile config.yaml --config test --path /var/opt/mss
 ```
 
 ```expect
-{"path":"/var/opt/mssql/backup/aux4-bkp-test.bak","database":"bkptest","status":"success","action":"restore"}
+{"action":"restore","database":"bkptest","path":"/var/opt/mssql/backup/aux4-bkp-test.bak","status":"success"}
 ```
 
 ### should bring the rows back
@@ -165,7 +165,7 @@ aux4 db mssql restore --configFile config.yaml --config test --database bkptest_
 ```
 
 ```expect
-{"path":"/var/opt/mssql/backup/aux4-bkp-test.bak","database":"bkptest_restore","status":"success","action":"restore"}
+{"action":"restore","database":"bkptest_restore","path":"/var/opt/mssql/backup/aux4-bkp-test.bak","status":"success"}
 ```
 
 ### should have the rows in the fresh database
